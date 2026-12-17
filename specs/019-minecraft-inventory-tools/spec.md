@@ -4,13 +4,15 @@
 
 **Created**: 2026-12-17
 
-**Status**: Not Started
+**Status**: Partially Implemented (логика, тесты и интеграция в `app.os` готовы; оконные проверки и ручная приёмка открыты)
 
 **Priority**: отдельный пример (вне расширения API)
 
 **Base**: [018-minecraft-voxel-demo](../018-minecraft-voxel-demo/spec.md)
 
 **Input**: User description: "Расширить готовое Minecraft-демо в `examples/minecraft` небольшим игровым циклом: конечные стартовые запасы блоков, добыча блока удержанием ЛКМ с прогрессом и пополнением инвентаря, расход блока при установке с отказом `empty`, инструменты рука/лопата/топор (клавиши 4 и 5; рука по умолчанию) с ускорением добычи подходящего материала, без износа и durability. Сохранить публичный API raylibos, существующую архитектуру, старые тесты и ограничения 018, кроме явно заменяемых."
+
+**Implementation Snapshot (2026-12-17)**: логика (`Инвентарь.os`, `Добыча.os`, аддитивное `Редактирование.os`), тесты (`testInventory.os` N01–N21, `testMining.os` M01–M23) и интеграция в `app.os`/HUD реализованы; `dotnet build`, `oscript -check` 16 скриптов и 6 headless-тестов зелёные, независимое ревью блокеров не нашло. Оконные `testLighting.os`/`testPerformance.os`, запуск `app.os` и ручная/CUA-приёмка не выполнены (CUA `sessionLocked=true`, окно падало на `InitWindow`), поэтому статус — `Partially Implemented`: T017 и T024–T026 в [tasks.md](./tasks.md) открыты, ручные пункты [manual-checklist.md](./manual-checklist.md) — `[ ]`. Подробности — в [plan.md](./plan.md).
 
 ## User Scenarios & Testing *(mandatory)*
 

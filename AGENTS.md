@@ -10,7 +10,7 @@
 - `.specify/memory/constitution.md` — конституция проекта (обязательные принципы Spec-Driven Development); `.specify/templates/` — шаблоны Spec Kit.
 - `specs/README.md` и `specs/NNN-slug/{spec,plan,tasks}.md` — спецификации направлений, планы и задачи; `contracts/public-api.md` — C-сигнатуры и контракт OneScript. Перед реализацией сверяйте статус с `Raylibos.cs`: план может устареть. Старые карточки `tasks/` перенесены в `specs/` (карта миграции — в `specs/README.md`), каталог `tasks/` удалён.
 - `.dsh/skills/speckit-*` — проектные навыки DSH для команд `/speckit-specify`, `/speckit-plan`, `/speckit-tasks`, `/speckit-implement` и др.; `.specify/feature.json` — локальный (не коммитится) указатель текущей спецификации.
-- `src/test*.os` — интерактивные примеры по возможностям API; `examples/physics/app.os` — отдельный пример физики на OneScript; `examples/minecraft/` — voxel-демо (спецификация `specs/018-minecraft-voxel-demo/`).
+- `src/test*.os` — интерактивные примеры по возможностям API; `examples/physics/app.os` — отдельный пример физики на OneScript; `examples/minecraft/` — voxel-демо (спецификации `specs/018-minecraft-voxel-demo/` и `specs/019-minecraft-inventory-tools/` — инвентарь, добыча удержанием ЛКМ и инструменты 4/5).
 - `resources/` — ассеты для примеров; `dependency/` — готовые платформенные бинарники, не удаляйте их и не путайте с зависимостями из `.csproj`.
 - `README.md` — документация для пользователя, русские имена методов и примеры вызовов.
 
