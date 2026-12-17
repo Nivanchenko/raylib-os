@@ -182,7 +182,7 @@ NuGet-пакетов: `~/.nuget/packages/raylib-cs/<версия>/lib/net6.0/Ray
 | 016 | [Unicode, глифы, атласы шрифтов](016-unicode-glyphs-font-atlas/spec.md) | `Not Started` | средний/низкий | `GetCodepointCount` на ASCII и кириллице |
 | 017 | [Бинарные файлы, каталоги, колбэки](017-low-level-io-callbacks/spec.md) | `Not Started` | только по запросу | `LoadFileData` с копированием и выгрузкой |
 | 018 | [Minecraft-подобное voxel-демо](018-minecraft-voxel-demo/spec.md) | `Implemented` (ручная приёмка частична) | отдельный пример | Завершить ручные пункты [чеклиста](018-minecraft-voxel-demo/manual-checklist.md) |
-| 019 | [Инвентарь, время добычи и инструменты](019-minecraft-inventory-tools/spec.md) | `Partially Implemented` (логика, тесты и интеграция в `app.os` готовы; оконные проверки и ручная приёмка открыты) | отдельный пример | Завершить оконные проверки (`testLighting.os`, `testPerformance.os`), ручные пункты [чеклиста](019-minecraft-inventory-tools/manual-checklist.md) и обновить статусы |
+| 019 | [Инвентарь, время добычи и инструменты](019-minecraft-inventory-tools/spec.md) | `Partially Implemented` (логика, тесты и интеграция в `app.os` готовы; GUI-запуск и оконные тесты выполнены; полная ручная приёмка открыта) | отдельный пример | Завершить ручные пункты [чеклиста](019-minecraft-inventory-tools/manual-checklist.md), отметить T025/T026 и обновить статусы |
 
 Текущий локальный указатель `.specify/feature.json` направлен на `005-shapes-splines-collisions`
 как первое высокоприоритетное незавершённое направление. Перед реализацией сверяйте
@@ -242,9 +242,17 @@ NuGet-пакетов: `~/.nuget/packages/raylib-cs/<версия>/lib/net6.0/Ray
   аргумента сохраняет поведение 018 и не проверяет запас; `app.os` всегда передаёт
   инвентарь. `dotnet build`, `oscript -check` 16 скриптов и все шесть headless-тестов
   (`testInventory.os` → `Inventory: OK`, `testMining.os` → `Mining: OK`) зелёные;
-  независимое ревью блокеров не нашло. Оконные `testLighting.os`/`testPerformance.os`,
-  запуск `app.os` и ручная/CUA-приёмка не выполнены (CUA `sessionLocked=true`, окно
-  падало на `InitWindow`), поэтому ручные пункты открыты. `Добыча.os` получает соседний
+  независимое ревью блокеров не нашло. 2026-12-17 после разблокировки CUA
+  (`sessionLocked=false`) выполнены GUI-запуск и оконные тесты: `app.os` запущен из корня,
+  окно 960×568 (контент 960×540), GLSL 330 скомпилирован, стартовый HUD подтверждён
+  скриншотом/OCR (`Block: DIRT`, `Count: 16`, `Tool: HAND`, `Inventory: DIRT 16  WATER 8
+  WOOD 8`, `Cursor captured`), окно прожило ~139 с и закрыто через `AXCloseButton` с exit 0
+  (`Window closed successfully`, shader/textures выгружены); `testLighting.os` →
+  `Lighting: OK`, `testPerformance.os` → `Performance profiles: DONE` (новые числа и
+  пояснение отличия от 018 — в `plan.md`; причина не изолирована, это не доказательство
+  регрессии). Повторный запуск и CUA-инъекция `4`/`Tab` после `app.activate` не дали
+  подтверждённого изменения HUD — это не проверка механики; ручные пункты чеклиста
+  остаются открытыми, T025/T026 — `[ ]`. `Добыча.os` получает соседний
   `Редактирование` через `Вычислить` из контекста: в `app.os` и тестах это работает,
   standalone-пользователю нужен полный `#Использовать` примера (подробнее — в `plan.md`).
 - **Не все методы покрыты примерами** (не незавершённая реализация, а пробелы приёмки):

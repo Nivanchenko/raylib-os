@@ -1,6 +1,6 @@
 # Детерминированные тестовые случаи 019
 
-> **Статус (2026-12-17):** тесты `examples/minecraft/tests/testInventory.os` (N01–N21) и `testMining.os` (M01–M23) реализованы и запущены: `Inventory: OK`, `Mining: OK` (exit 0, без GUI/DLL). После ревью M14 дополнен подслучаями `Dt=0`, а M19 — проверкой роста `Мир.Версия`; все проверки зелёные. Оконные тесты и ручная/CUA-приёмка остаются открытыми (см. [manual-checklist.md](./manual-checklist.md)). Числа и имена ниже — контракт; при расхождении приоритет у кода после проверки, расхождение фиксируется в [plan.md](./plan.md).
+> **Статус (2026-12-17):** тесты `examples/minecraft/tests/testInventory.os` (N01–N21) и `testMining.os` (M01–M23) реализованы и запущены: `Inventory: OK`, `Mining: OK` (exit 0, без GUI/DLL). После ревью M14 дополнен подслучаями `Dt=0`, а M19 — проверкой роста `Мир.Версия`; все проверки зелёные. Оконные тесты выполнены 2026-12-17 после разблокировки CUA: `testLighting.os` → exit 0, `Lighting: OK`, shader выгружен; `testPerformance.os` → exit 0, `Performance profiles: DONE` (числа и среда — в [plan.md](./plan.md)). `app.os` реально запущен и показал стартовый HUD; полная ручная/CUA-приёмка остаётся открытой: CUA-инъекция `4`/`Tab` после `app.activate` не дала подтверждённого изменения HUD (см. [manual-checklist.md](./manual-checklist.md)). Числа и имена ниже — контракт; при расхождении приоритет у кода после проверки, расхождение фиксируется в [plan.md](./plan.md).
 
 Сценарии независимы: для каждого создавать новый `Мир`, новый `Инвентарь`, новое `Состояние` добычи и новый `Выбор`. Точность сравнения дробных результатов — `0.000001` (helper `ПроверитьЧисло`), целые ID/координаты/флаги/строки сравнивать точно. `Dt` в шагах добычи по умолчанию — `0.05`, инструмент — `"hand"`, ЛКМ зажата.
 
@@ -116,7 +116,7 @@
 | `oscript examples/minecraft/tests/testLighting.os` | exit 0, `Lighting: OK` (окно ≈3 с) |
 | `oscript examples/minecraft/tests/testPerformance.os` | exit 0, три строки профилей и `Performance profiles: DONE` (≈105 с); новые числа фиксируются отдельно |
 
-Фактически на 2026-12-17: все четыре старых headless-теста и оба новых — exit 0 (`World: OK`, `Player: OK`, `Raycast: OK`, `Editing: OK`, `Inventory: OK`, `Mining: OK`). `testLighting.os` и `testPerformance.os` не запускались (GUI/CUA недоступны: `sessionLocked=true`), их числа после 019 не перемерялись.
+Фактически на 2026-12-17: все четыре старых headless-теста и оба новых — exit 0 (`World: OK`, `Player: OK`, `Raycast: OK`, `Editing: OK`, `Inventory: OK`, `Mining: OK`). Дополнительно выполнены оконные тесты: `testLighting.os` → exit 0, `Lighting: OK`; `testPerformance.os` → exit 0, `Performance profiles: DONE` — initial 4849 кадров / 6.188580 мс / 161.587957 FPS / p95 9.060167 мс / 0 кадров >100 мс / 526 кубов; after-100-edits 4848 / 6.189826 / 161.555429 / p95 8.982583 / 0 / 540; checkerboard 4391 / 6.834017 / 146.326825 / p95 9.129583 / 0 / 1024; окно 960×540, render 1920×1080; среда macOS 15.8.1, OneScript 2.0.0, .NET SDK 9.0.304. Числа отличаются от таблицы 018; `testPerformance.os` и рендер в 019 не менялись, среда другая — причина расхождения не изолирована, это не доказательство регрессии 019. `app.os` запущен из корня: окно 960×568 (контент 960×540), GLSL 330 скомпилирован, стартовый HUD (`Block: DIRT`, `Count: 16`, `Tool: HAND`, `Inventory: DIRT 16  WATER 8  WOOD 8`) подтверждён скриншотом/OCR, закрыт через `AXCloseButton` с exit 0. Интерактивные сценарии (добыча, установка, прогресс, 4/5, Tab) не подтверждены; все ручные пункты остаются `[ ]`.
 
 Новые тесты фактически зелёные: `testInventory.os` → `Inventory: OK` (N01–N21), `testMining.os` → `Mining: OK` (M01–M23). Оба без GUI и DLL. `oscript -check` проверяет только синтаксис и не заменяет поведенческие проверки. Ручные сценарии — в [manual-checklist.md](./manual-checklist.md).
 
@@ -127,5 +127,5 @@
 | Инвентарь и установка | `testInventory.os` | N01–N21 | старт 16/8/8; расход 1; `empty` последняя проверка |
 | Добыча и инструменты | `testMining.os` | M01–M23 | 0.90/0.30/0.90; 0.50/0.50/0.50; 1.20/1.20/0.40; `dt` clamp 0.05; шаги 18/6/8/10/24 |
 | Старая логика | 4 headless-теста 018 | W/C/R/E | без изменений |
-| Рендер/производительность | `testLighting.os`, `testPerformance.os` | G/P 018 | без изменений кода рендера; числа после 019 — новые |
-| Ручная приёмка | [manual-checklist.md](./manual-checklist.md) | INV/MIN/TOOL/HUD/REG | все пункты `[ ]` (ручная приёмка не выполнялась) |
+| Рендер/производительность | `testLighting.os`, `testPerformance.os` | G/P 018 | выполнены 2026-12-17: `Lighting: OK`, `Performance profiles: DONE`; числа 019 — в [plan.md](./plan.md), таблица 018 не подменяется |
+| Ручная приёмка | [manual-checklist.md](./manual-checklist.md) | INV/MIN/TOOL/HUD/REG | все пункты `[ ]` (GUI-запуск и оконные тесты выполнены; ручная приёмка неполная, запись наблюдения — в чеклисте) |

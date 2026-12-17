@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-17
 
-**Status**: Partially Implemented (логика, тесты и интеграция в `app.os` готовы; оконные проверки и ручная приёмка открыты)
+**Status**: Partially Implemented (логика, тесты и интеграция в `app.os` готовы; GUI-запуск, `testLighting.os` и `testPerformance.os` выполнены; полная ручная приёмка и чеклист открыты)
 
 **Priority**: отдельный пример (вне расширения API)
 
@@ -12,7 +12,7 @@
 
 **Input**: User description: "Расширить готовое Minecraft-демо в `examples/minecraft` небольшим игровым циклом: конечные стартовые запасы блоков, добыча блока удержанием ЛКМ с прогрессом и пополнением инвентаря, расход блока при установке с отказом `empty`, инструменты рука/лопата/топор (клавиши 4 и 5; рука по умолчанию) с ускорением добычи подходящего материала, без износа и durability. Сохранить публичный API raylibos, существующую архитектуру, старые тесты и ограничения 018, кроме явно заменяемых."
 
-**Implementation Snapshot (2026-12-17)**: логика (`Инвентарь.os`, `Добыча.os`, аддитивное `Редактирование.os`), тесты (`testInventory.os` N01–N21, `testMining.os` M01–M23) и интеграция в `app.os`/HUD реализованы; `dotnet build`, `oscript -check` 16 скриптов и 6 headless-тестов зелёные, независимое ревью блокеров не нашло. Оконные `testLighting.os`/`testPerformance.os`, запуск `app.os` и ручная/CUA-приёмка не выполнены (CUA `sessionLocked=true`, окно падало на `InitWindow`), поэтому статус — `Partially Implemented`: T017 и T024–T026 в [tasks.md](./tasks.md) открыты, ручные пункты [manual-checklist.md](./manual-checklist.md) — `[ ]`. Подробности — в [plan.md](./plan.md).
+**Implementation Snapshot (2026-12-17)**: логика (`Инвентарь.os`, `Добыча.os`, аддитивное `Редактирование.os`), тесты (`testInventory.os` N01–N21, `testMining.os` M01–M23) и интеграция в `app.os`/HUD реализованы; `dotnet build`, `oscript -check` 16 скриптов и 6 headless-тестов зелёные, независимое ревью блокеров не нашло. После разблокировки CUA (`cua.getCapabilities()` → `sessionLocked=false`) выполнены GUI-запуск и оконные тесты: `oscript examples/minecraft/app.os` из корня открыл окно `Raylib-os voxel demo` 960×568 (контент 960×540), GLSL 330 `blocks.vs`/`blocks.fs` скомпилирован, stderr пуст; стартовый скриншот (OCR) подтвердил `Block: DIRT`, `Count: 16`, `Tool: HAND`, `Inventory: DIRT 16  WATER 8  WOOD 8`, подсказки, `Cursor captured`, FPS ~54 и отрисованный мир; окно прожило ~139 с, закрыто через CUA `AXCloseButton`, exit code 0, лог `Window closed successfully`, shader/textures выгружены. `testLighting.os` → exit 0, `Lighting: OK`; `testPerformance.os` → exit 0, `Performance profiles: DONE` (числа — в [plan.md](./plan.md)). Повторный запуск и попытка CUA `app.pressKey('4'/'Tab')` после `app.activate` не дали подтверждённого изменения HUD (снимки совпали/показывали `Press Tab`) — это не проверка TOOL-1/HUD-4 и не проверка механики. Полная ручная/CUA-приёмка не выполнена, поэтому статус остаётся `Partially Implemented`: T017 и T024 в [tasks.md](./tasks.md) отмечены `[x]`, T025/T026 открыты, все ручные пункты [manual-checklist.md](./manual-checklist.md) — `[ ]`. Подробности — в [plan.md](./plan.md).
 
 ## User Scenarios & Testing *(mandatory)*
 
