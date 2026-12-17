@@ -88,4 +88,4 @@ Shader-проба открывает окно примерно на 3 секун
 oscript examples/minecraft/tests/testLighting.os
 ```
 
-Подробные требования, состояние ручной приёмки и ограничения первой версии: [план и чеклист](../../tasks/minecraft/README.md), [ТЗ](../../tasks/minecraft/spec.md), [ручной чеклист](../../tasks/minecraft/manual-checklist.md).
+Подробные требования, план, состояние ручной приёмки и ограничения первой версии: [спецификация](../../specs/018-minecraft-voxel-demo/spec.md), [план](../../specs/018-minecraft-voxel-demo/plan.md), [задачи](../../specs/018-minecraft-voxel-demo/tasks.md), [ручной чеклист](../../specs/018-minecraft-voxel-demo/manual-checklist.md), [подробности реализации](../../specs/018-minecraft-voxel-demo/implementation-notes.md) и [тестовые случаи](../../specs/018-minecraft-voxel-demo/test-cases.md).
