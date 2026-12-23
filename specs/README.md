@@ -185,6 +185,7 @@ NuGet-пакетов: `~/.nuget/packages/raylib-cs/<версия>/lib/net6.0/Ray
 | 019 | [Инвентарь, время добычи и инструменты](019-minecraft-inventory-tools/spec.md) | `Partially Implemented` (логика, тесты и интеграция в `app.os` готовы; GUI-запуск и оконные тесты выполнены; полная ручная приёмка открыта) | отдельный пример | Завершить ручные пункты [чеклиста](019-minecraft-inventory-tools/manual-checklist.md), отметить T025/T026 и обновить статусы |
 | 020 | [Расширение воксельной сцены и дневное освещение](020-minecraft-scene-lighting/spec.md) | `Implemented` | отдельный пример | Завершена [ручная приёмка](020-minecraft-scene-lighting/manual-checklist.md) |
 | 021 | [Ходьба, прыжок и полёт в воксельном демо](021-minecraft-player-physics/spec.md) | `Implemented` | отдельный пример | Завершена [ручная приёмка](021-minecraft-player-physics/manual-checklist.md) |
+| 022 | [Рука, инструменты и анимация добычи](022-voxel-mining-animation/spec.md) | `Implemented` | отдельный пример | Завершена [ручная приёмка](022-voxel-mining-animation/manual-checklist.md) |
 
 Локальный указатель `.specify/feature.json` хранит выбранное направление. Перед реализацией
 сверяйте статус с кодом: план и спецификации могут устареть.
