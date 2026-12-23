@@ -600,12 +600,14 @@ CAMERA_ORTHOGRAPHIC = 1 // Ортографическая проекция
 - Для работы с unsafe кодом (установка текстур на модели) включен `<AllowUnsafeBlocks>true</AllowUnsafeBlocks>`
 
 Пример: voxel-песочница
-`examples/minecraft/` — конечный 3D-мир с полётом от первого лица, редактированием блоков и GLSL-материалами. Описание управления, ограничений и измеренной производительности: [README демо](examples/minecraft/README.md).
+`examples/minecraft/` — конечный 3D-мир 24×24×8 с полётом от первого лица, добычей и установкой пяти материалов, дневным небом и солнечными бликами на воде. Управление и результаты замеров описаны в [README демо](examples/minecraft/README.md).
 Запуск из корня репозитория после сборки `raylibos`:
 ```bash
 dotnet build src/raylibos/raylibos.csproj
 oscript examples/minecraft/app.os
 ```
+
+Дневная сцена, материалы травы и листвы и обновлённая вода описаны в [спецификации 020](specs/020-minecraft-scene-lighting/spec.md).
 
 Версия 019 — расширение 018: конечный инвентарь блоков (`DIRT 16`, `WATER 8`, `WOOD 8`), добыча удержанием ЛКМ с прогрессом и инструменты `HAND`/`SHOVEL`/`AXE` (клавиши 4/5). Статус — `Partially Implemented` (GUI-запуск и оконные тесты выполнены; ручная приёмка открыта); см. [спецификацию 019](specs/019-minecraft-inventory-tools/spec.md) и [чеклист](specs/019-minecraft-inventory-tools/manual-checklist.md).
 

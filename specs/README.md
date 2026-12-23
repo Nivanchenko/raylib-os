@@ -183,10 +183,10 @@ NuGet-пакетов: `~/.nuget/packages/raylib-cs/<версия>/lib/net6.0/Ray
 | 017 | [Бинарные файлы, каталоги, колбэки](017-low-level-io-callbacks/spec.md) | `Not Started` | только по запросу | `LoadFileData` с копированием и выгрузкой |
 | 018 | [Minecraft-подобное voxel-демо](018-minecraft-voxel-demo/spec.md) | `Implemented` (ручная приёмка частична) | отдельный пример | Завершить ручные пункты [чеклиста](018-minecraft-voxel-demo/manual-checklist.md) |
 | 019 | [Инвентарь, время добычи и инструменты](019-minecraft-inventory-tools/spec.md) | `Partially Implemented` (логика, тесты и интеграция в `app.os` готовы; GUI-запуск и оконные тесты выполнены; полная ручная приёмка открыта) | отдельный пример | Завершить ручные пункты [чеклиста](019-minecraft-inventory-tools/manual-checklist.md), отметить T025/T026 и обновить статусы |
+| 020 | [Расширение воксельной сцены и дневное освещение](020-minecraft-scene-lighting/spec.md) | `Implemented` | отдельный пример | Завершена [ручная приёмка](020-minecraft-scene-lighting/manual-checklist.md) |
 
-Текущий локальный указатель `.specify/feature.json` направлен на `005-shapes-splines-collisions`
-как первое высокоприоритетное незавершённое направление. Перед реализацией сверяйте
-статус с `src/raylibos/Raylibos.cs`: план и спецификации могут устареть.
+Локальный указатель `.specify/feature.json` хранит выбранное направление. Перед реализацией
+сверяйте статус с кодом: план и спецификации могут устареть.
 
 ## Что выяснилось при миграции
 
