@@ -617,6 +617,17 @@ oscript examples/minecraft/app.os
 oscript examples/physics/app.os
 ```
 
+Пример 2D-частиц
+
+В [examples/particles/app.os](examples/particles/app.os) за курсором тянется
+затухающий след. Пробел переключает альфа-смешивание и аддитивное смешивание,
+Esc закрывает окно. Частицы переиспользуются из пула и рисуются кругами без текстур.
+
+```bash
+dotnet build src/raylibos/raylibos.csproj
+oscript examples/particles/app.os
+```
+
 Ссылки
 - [Официальная документация raylib](https://www.raylib.com)
 - [raylib-cs (C# bindings)](https://github.com/raylib-cs/raylib-cs)

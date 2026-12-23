@@ -186,6 +186,7 @@ NuGet-пакетов: `~/.nuget/packages/raylib-cs/<версия>/lib/net6.0/Ray
 | 020 | [Расширение воксельной сцены и дневное освещение](020-minecraft-scene-lighting/spec.md) | `Implemented` | отдельный пример | Завершена [ручная приёмка](020-minecraft-scene-lighting/manual-checklist.md) |
 | 021 | [Ходьба, прыжок и полёт в воксельном демо](021-minecraft-player-physics/spec.md) | `Implemented` | отдельный пример | Завершена [ручная приёмка](021-minecraft-player-physics/manual-checklist.md) |
 | 022 | [Рука, инструменты и анимация добычи](022-voxel-mining-animation/spec.md) | `Implemented` | отдельный пример | Завершена [ручная приёмка](022-voxel-mining-animation/manual-checklist.md) |
+| 023 | [2D-демо частиц](023-particles-demo/spec.md) | `Implemented` | отдельный пример | Ручная приёмка завершена |
 
 Локальный указатель `.specify/feature.json` хранит выбранное направление. Перед реализацией
 сверяйте статус с кодом: план и спецификации могут устареть.
